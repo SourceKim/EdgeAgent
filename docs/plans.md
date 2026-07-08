@@ -55,6 +55,10 @@
 ## 后续方向
 
 - Linux CI（GitHub Actions：Windows / macOS / Linux 三平台矩阵构建）
+- 移动端适配（Android / iOS）：
+  - `extern "C"` 的 C ABI 封装层，供 JNI（Kotlin）与 Swift 桥接调用
+  - HTTP 传输抽象为接口，移动端注入平台网络栈（OkHttp / URLSession），桌面端继续用 cpp-httplib
+  - 交叉编译验证：Android NDK toolchain、iOS `CMAKE_SYSTEM_NAME=iOS`
 - 嵌入式 / 边缘设备适配（交叉编译、裁剪内存占用）
 - 持久化记忆（文件 / SQLite）与记忆检索
 - 多工具并行调用、多 Agent 协作
