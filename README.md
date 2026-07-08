@@ -71,6 +71,20 @@ powershell -ExecutionPolicy Bypass -File scripts\smoke_test.ps1
 ./scripts/smoke_test.sh
 ```
 
+## LLM Providers
+
+The CLI defaults to the offline mock provider. Point it at a real LLM server with:
+
+```bash
+# Local Ollama
+edgeagent_cli --provider ollama --model llama3.2
+
+# Any OpenAI-compatible server (LM Studio, vLLM, llama.cpp server, ...)
+edgeagent_cli --provider openai --base-url http://localhost:8080 --model my-model
+```
+
+Set `EDGEAGENT_API_KEY` in the environment to send a bearer token with the `openai` provider. Only `http://` endpoints are supported for now (no TLS build).
+
 ## Example Session
 
 ```text

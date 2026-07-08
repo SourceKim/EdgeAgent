@@ -21,18 +21,19 @@
 - [x] 测试体系：doctest 单元测试 + CTest、冒烟测试脚本、pre-commit 钩子（原计划 v0.5，提前完成）
 - [x] 工程规范：`AGENTS.md`（TDD 流程、注释规范、架构约束）
 
-## v0.2 — 结构化参数
+## v0.2 — JSON 接入
 
-- [ ] 接入 `nlohmann/json`（header-only，放入 `thirdparty/nlohmann/`）
-- [ ] 工具参数从纯字符串升级为 JSON，`Tool` 增加参数 schema 描述
-- [ ] `Message` 支持序列化/反序列化，为对接真实 API 做准备
+- [x] 接入 `nlohmann/json`（header-only，放入 `thirdparty/nlohmann/`）
+- [x] `Message` 支持序列化/反序列化（`message_json.hpp`），为对接真实 API 做准备
+- [ ] 工具参数从纯字符串升级为 JSON，`Tool` 增加参数 schema 描述（推迟到 v0.4，与原生 tool calling 一起做）
 
 ## v0.3 — 真实 LLM Provider
 
-- [ ] 轻量级跨平台 HTTP 客户端（考察 cpp-httplib 等 header-only 方案）
-- [ ] `providers/ollama`：对接本地 Ollama
-- [ ] `providers/openai_compat`：对接 OpenAI-compatible API（含 API Key 配置）
-- [ ] Provider 选择与配置机制（命令行参数 / 配置文件）
+- [x] 轻量级跨平台 HTTP 客户端（cpp-httplib，header-only，放入 `thirdparty/httplib/`）
+- [x] `providers/ollama`：对接本地 Ollama（`POST /api/chat`）
+- [x] `providers/openai_compat`：对接 OpenAI-compatible API（`POST /v1/chat/completions`，API Key 走 `EDGEAGENT_API_KEY` 环境变量）
+- [x] Provider 选择机制：CLI 参数 `--provider mock|ollama|openai`、`--model`、`--base-url`
+- [ ] HTTPS 支持（需要 OpenSSL，目前仅 `http://` 本地服务）
 
 ## v0.4 — 接口能力扩展
 

@@ -5,13 +5,8 @@
 ## 已接入
 
 - **doctest** v2.4.12（`doctest/doctest.h`，MIT）：header-only 单元测试框架，仅测试目标使用，不进入 `edgeagent_core`
-
-## 计划接入
-
-- **nlohmann/json**（v0.2）：用于工具的结构化参数（JSON Schema）以及与
-  OpenAI-compatible API 的消息序列化。届时以 header-only 形式放入
-  `thirdparty/nlohmann/json.hpp`，并在顶层 `CMakeLists.txt` 中添加
-  include 路径。
+- **nlohmann/json** v3.12.0（`nlohmann/json.hpp`，MIT）：JSON 序列化，用于 `Message` 与 LLM API 的请求/响应
+- **cpp-httplib** v0.18.3（`httplib/httplib.h`，MIT）：HTTP 客户端，用于 Ollama / OpenAI-compatible provider。未编译 OpenSSL，仅支持 `http://`（本地服务足够；HTTPS 留待后续）
 
 ## 原则
 

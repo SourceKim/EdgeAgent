@@ -71,6 +71,20 @@ powershell -ExecutionPolicy Bypass -File scripts\smoke_test.ps1
 ./scripts/smoke_test.sh
 ```
 
+## LLM Provider
+
+CLI 默认使用离线 mock provider，可以通过参数接入真实 LLM 服务：
+
+```bash
+# 本地 Ollama
+edgeagent_cli --provider ollama --model llama3.2
+
+# 任意 OpenAI-compatible 服务（LM Studio、vLLM、llama.cpp server 等）
+edgeagent_cli --provider openai --base-url http://localhost:8080 --model my-model
+```
+
+`openai` provider 的 API Key 通过环境变量 `EDGEAGENT_API_KEY` 传入。目前只支持 `http://` 端点（未编译 TLS）。
+
 ## 交互示例
 
 ```text

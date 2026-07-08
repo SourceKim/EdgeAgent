@@ -25,7 +25,10 @@ ctest --test-dir build --output-on-failure
 | `core/test_memory.cpp` | 消息顺序、超限裁剪、上限为 0 的边界、clear |
 | `core/test_tool_registry.cpp` | 注册/查找、空指针注册、未知工具、异常转失败结果 |
 | `core/test_react_agent.cpp` | 普通回复、工具调用闭环、工具失败、未知工具、非法 TOOL_CALL、迭代上限、组件缺失、memory 记录 |
+| `core/test_message_json.cpp` | 角色映射、序列化字段、缺字段容错、round-trip |
 | `providers/test_mock_llm_client.cpp` | echo/calc 规则匹配、取最后一条 user message |
+| `providers/test_ollama_llm_client.cpp` | 请求体构建、响应解析、API 错误、非法 JSON |
+| `providers/test_openai_compat_llm_client.cpp` | 请求体构建、响应解析、API 错误、空 choices、非法 JSON |
 | `tools/test_echo_tool.cpp` | 名称/描述、原样返回、空输入 |
 | `tools/test_calculator_tool.cpp` | 四则运算、小数/负数、空格容忍、除零、非法表达式 |
 

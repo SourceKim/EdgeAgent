@@ -14,6 +14,7 @@ EdgeAgent/
   core/                   # 核心 runtime（不依赖 provider 和具体工具）
     include/edgeagent/
       message.hpp         # Role / Message 基础消息类型
+      message_json.hpp    # Message 的 JSON 序列化/反序列化
       tool.hpp            # Tool 接口与 ToolResult
       tool_registry.hpp   # 工具注册与查找
       memory.hpp          # 短期记忆（内存存储）
@@ -24,15 +25,18 @@ EdgeAgent/
       tool_registry.cpp
       memory.cpp
       react_agent.cpp
+      message_json.cpp
 
   providers/
     mock/                 # Mock LLM（离线，用于测试 Agent Loop）
+    ollama/               # Ollama provider（POST /api/chat）
+    openai_compat/        # OpenAI-compatible provider（POST /v1/chat/completions）
 
   tools/                  # 内置工具（echo、calculator）
 
   docs/                   # 开发文档
-  thirdparty/             # 第三方库预留目录（v0.1 为空）
-  tests/                  # 测试预留目录（v0.1 为空）
+  thirdparty/             # 第三方库（doctest、nlohmann/json、cpp-httplib）
+  tests/                  # 单元测试（doctest + CTest）
 ```
 
 ## 分层设计
@@ -46,11 +50,11 @@ ReactAgent           Agent 执行循环
     │
 AgentContext         系统提示词 + LlmClient / ToolRegistry / Memory
     │
-LlmClient (抽象)     Mock 实现: MockLlmClient
+LlmClient (抽象)     实现: MockLlmClient / OllamaLlmClient / OpenAiCompatLlmClient
 ToolRegistry         工具注册/查找/执行
 Memory               短期记忆
     │
-Message / Tool       基础数据类型
+Message / Tool       基础数据类型（含 JSON 序列化）
 ```
 
 依赖规则：

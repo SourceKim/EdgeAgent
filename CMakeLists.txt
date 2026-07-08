@@ -19,7 +19,10 @@ add_library(edgeagent_core STATIC
     core/src/tool_registry.cpp
     core/src/memory.cpp
     core/src/react_agent.cpp
+    core/src/message_json.cpp
     providers/mock/mock_llm_client.cpp
+    providers/ollama/ollama_llm_client.cpp
+    providers/openai_compat/openai_compat_llm_client.cpp
     tools/echo_tool.cpp
     tools/calculator_tool.cpp
 )
@@ -27,8 +30,16 @@ add_library(edgeagent_core STATIC
 target_include_directories(edgeagent_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/core/include
     ${CMAKE_CURRENT_SOURCE_DIR}/providers/mock
+    ${CMAKE_CURRENT_SOURCE_DIR}/providers/ollama
+    ${CMAKE_CURRENT_SOURCE_DIR}/providers/openai_compat
     ${CMAKE_CURRENT_SOURCE_DIR}/tools
+    ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty
 )
+
+# cpp-httplib needs the Windows socket library.
+if(WIN32)
+    target_link_libraries(edgeagent_core PUBLIC ws2_32)
+endif()
 
 if(MSVC)
     target_compile_options(edgeagent_core PRIVATE /W4)
