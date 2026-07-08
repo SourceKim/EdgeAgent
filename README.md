@@ -43,6 +43,20 @@ Run on macOS / Linux:
 
 > Output paths differ between CMake generators. Single-config generators (Makefiles, Ninja) write directly to `build/apps/edgeagent_cli/`, while multi-config generators (Visual Studio, Xcode) add a `Debug/` or `Release/` subdirectory. If in doubt, search for `edgeagent_cli` inside `build/`.
 
+### Tests
+
+Run the unit tests (doctest + CTest):
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+Enable the pre-commit hook once per clone (blocks commits unless build, unit tests and smoke test all pass):
+
+```bash
+git config core.hooksPath scripts/githooks
+```
+
 ### Smoke Test
 
 After building, verify all acceptance cases in one command:

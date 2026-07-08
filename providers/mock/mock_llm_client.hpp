@@ -13,6 +13,8 @@ namespace edgeagent {
 //   otherwise              -> "Hello, I am EdgeAgent."
 class MockLlmClient : public LlmClient {
 public:
+    // Applies the rules above to the latest user message in the
+    // conversation and returns the canned assistant reply.
     Message chat(const std::vector<Message>& messages) override;
 };
 

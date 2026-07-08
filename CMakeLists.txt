@@ -36,7 +36,19 @@ else()
     target_compile_options(edgeagent_core PRIVATE -Wall -Wextra)
 endif()
 
+# Statically link the MinGW runtime so binaries are self-contained and do
+# not depend on which libstdc++/libgcc DLLs happen to be on PATH.
+if(MINGW)
+    target_link_options(edgeagent_core PUBLIC -static)
+endif()
+
 # ---------------------------------------------------------------------------
 # edgeagent_cli: interactive command line application
 # ---------------------------------------------------------------------------
 add_subdirectory(apps/edgeagent_cli)
+
+# ---------------------------------------------------------------------------
+# edgeagent_tests: doctest-based unit tests (run with: ctest --test-dir build)
+# ---------------------------------------------------------------------------
+enable_testing()
+add_subdirectory(tests)

@@ -18,6 +18,8 @@
 - [x] Agent Loop：`ReactAgent`（`TOOL_CALL:<tool_name>:<input>` 文本协议、最大迭代保护）
 - [x] `edgeagent_cli` 交互式命令行
 - [x] CMake 构建（`edgeagent_core` 静态库 + `edgeagent_cli`），Windows MinGW 验证通过
+- [x] 测试体系：doctest 单元测试 + CTest、冒烟测试脚本、pre-commit 钩子（原计划 v0.5，提前完成）
+- [x] 工程规范：`AGENTS.md`（TDD 流程、注释规范、架构约束）
 
 ## v0.2 — 结构化参数
 
@@ -39,15 +41,15 @@
 - [ ] `structuredOutput`：schema 约束的结构化输出
 - [ ] Agent Loop 支持"工具结果 → LLM 总结"的完整 ReAct 闭环
 
-## v0.5 — 测试体系
+## v0.5 — 测试体系（已提前完成）
 
-- [ ] 接入轻量级测试框架（候选：doctest / Catch2，header-only）
-- [ ] 单元测试覆盖：
+- [x] 接入 doctest（header-only，vendored 于 `thirdparty/doctest/`）
+- [x] 单元测试覆盖：
   - `Memory` 消息裁剪逻辑
   - `ToolRegistry` 空指针注册、未知工具查找、异常捕获
   - `CalculatorTool` 非法表达式与除零
   - `ReactAgent` TOOL_CALL 解析与最大迭代保护
-- [ ] CTest 集成
+- [x] CTest 集成 + pre-commit 钩子强制测试通过才能提交
 
 ## 后续方向
 

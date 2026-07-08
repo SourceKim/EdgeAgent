@@ -1,0 +1,34 @@
+#!/bin/sh
+# EdgeAgent pre-commit hook: block the commit unless build, unit tests and
+# the smoke test all pass.
+#
+# Enable once per clone:
+#   git config core.hooksPath scripts/githooks
+
+set -e
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+if [ ! -d build ]; then
+    echo "[pre-commit] no build directory; configuring..."
+    cmake -S . -B build
+fi
+
+echo "[pre-commit] building..."
+cmake --build build
+
+echo "[pre-commit] running unit tests..."
+ctest --test-dir build --output-on-failure
+
+echo "[pre-commit] running smoke test..."
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        powershell.exe -ExecutionPolicy Bypass -File scripts/smoke_test.ps1
+        ;;
+    *)
+        bash scripts/smoke_test.sh
+        ;;
+esac
+
+echo "[pre-commit] all checks passed."

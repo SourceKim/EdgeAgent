@@ -43,6 +43,20 @@ macOS / Linux 运行：
 
 > 不同 CMake 生成器的输出路径不完全一致。单配置生成器（Makefiles、Ninja）直接输出到 `build/apps/edgeagent_cli/`；多配置生成器（Visual Studio、Xcode）会附加 `Debug/` 或 `Release/` 子目录。找不到可执行文件时可在 `build` 目录下搜索 `edgeagent_cli`。
 
+### 测试
+
+运行单元测试（doctest + CTest）：
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+每次 clone 后启用一次 pre-commit 钩子（构建、单元测试、冒烟测试全部通过才允许提交）：
+
+```bash
+git config core.hooksPath scripts/githooks
+```
+
 ### 冒烟测试
 
 构建完成后，一条命令验证全部验收用例：

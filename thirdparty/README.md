@@ -1,6 +1,10 @@
 # thirdparty
 
-第三方库预留目录。v0.1 不引入任何第三方依赖。
+第三方库目录，全部以源码 vendoring 方式内置。
+
+## 已接入
+
+- **doctest** v2.4.12（`doctest/doctest.h`，MIT）：header-only 单元测试框架，仅测试目标使用，不进入 `edgeagent_core`
 
 ## 计划接入
 

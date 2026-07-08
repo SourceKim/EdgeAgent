@@ -10,8 +10,14 @@ namespace edgeagent {
 // No parentheses, no operator precedence (v0.1 by design).
 class CalculatorTool : public Tool {
 public:
+    // Returns "calculator".
     std::string name() const override;
+
+    // Returns a one-line description of the tool.
     std::string description() const override;
+
+    // Parses and evaluates the expression. Fails with a descriptive
+    // error on malformed input or division by zero.
     ToolResult execute(const std::string& input) override;
 };
 
