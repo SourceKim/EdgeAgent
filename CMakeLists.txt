@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.14)
+
+project(EdgeAgent
+    VERSION 0.1.0
+    DESCRIPTION "Lightweight cross-platform C++ Agent Runtime"
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# ---------------------------------------------------------------------------
+# edgeagent_core: core runtime + mock provider + built-in tools
+# (v0.1 ships as a single static library; directories stay separated so the
+# modules can be split into their own targets later.)
+# ---------------------------------------------------------------------------
+add_library(edgeagent_core STATIC
+    core/src/tool_registry.cpp
+    core/src/memory.cpp
+    core/src/react_agent.cpp
+    providers/mock/mock_llm_client.cpp
+    tools/echo_tool.cpp
+    tools/calculator_tool.cpp
+)
+
+target_include_directories(edgeagent_core PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/providers/mock
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools
+)
+
+if(MSVC)
+    target_compile_options(edgeagent_core PRIVATE /W4)
+else()
+    target_compile_options(edgeagent_core PRIVATE -Wall -Wextra)
+endif()
+
+# ---------------------------------------------------------------------------
+# edgeagent_cli: interactive command line application
+# ---------------------------------------------------------------------------
+add_subdirectory(apps/edgeagent_cli)

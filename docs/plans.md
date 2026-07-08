@@ -1,0 +1,58 @@
+# 开发计划（Plans / Roadmap）
+
+## 设计原则
+
+- 自底向上：每一层稳定后再构建上一层，上层只依赖下层，不出现循环依赖
+- 最小依赖：优先标准库；第三方库以源码 vendoring 方式放入 `thirdparty/`，不依赖 vcpkg / Conan
+- 跨平台优先级：Windows / macOS 优先保证稳定编译运行，随后是 Linux，最后是嵌入式/边缘设备
+- 语言标准：C++17，不使用 C++20 特性（concepts / modules / coroutine / std::format / std::span）
+
+## v0.1（已完成）
+
+最小可运行版本：
+
+- [x] 基础类型层：`Message`、`Role`、`ToolResult`
+- [x] 工具系统：`Tool` 接口、`ToolRegistry`、`EchoTool`、`CalculatorTool`
+- [x] 短期记忆：`Memory`（内存存储，超限裁剪）
+- [x] LLM 抽象：`LlmClient` 接口 + `MockLlmClient`（离线规则匹配）
+- [x] Agent Loop：`ReactAgent`（`TOOL_CALL:<tool_name>:<input>` 文本协议、最大迭代保护）
+- [x] `edgeagent_cli` 交互式命令行
+- [x] CMake 构建（`edgeagent_core` 静态库 + `edgeagent_cli`），Windows MinGW 验证通过
+
+## v0.2 — 结构化参数
+
+- [ ] 接入 `nlohmann/json`（header-only，放入 `thirdparty/nlohmann/`）
+- [ ] 工具参数从纯字符串升级为 JSON，`Tool` 增加参数 schema 描述
+- [ ] `Message` 支持序列化/反序列化，为对接真实 API 做准备
+
+## v0.3 — 真实 LLM Provider
+
+- [ ] 轻量级跨平台 HTTP 客户端（考察 cpp-httplib 等 header-only 方案）
+- [ ] `providers/ollama`：对接本地 Ollama
+- [ ] `providers/openai_compat`：对接 OpenAI-compatible API（含 API Key 配置）
+- [ ] Provider 选择与配置机制（命令行参数 / 配置文件）
+
+## v0.4 — 接口能力扩展
+
+- [ ] `chatWithTools`：原生 tool calling（替代 v0.1 的 TOOL_CALL 文本协议）
+- [ ] `streamChat`：基于回调的流式输出
+- [ ] `structuredOutput`：schema 约束的结构化输出
+- [ ] Agent Loop 支持"工具结果 → LLM 总结"的完整 ReAct 闭环
+
+## v0.5 — 测试体系
+
+- [ ] 接入轻量级测试框架（候选：doctest / Catch2，header-only）
+- [ ] 单元测试覆盖：
+  - `Memory` 消息裁剪逻辑
+  - `ToolRegistry` 空指针注册、未知工具查找、异常捕获
+  - `CalculatorTool` 非法表达式与除零
+  - `ReactAgent` TOOL_CALL 解析与最大迭代保护
+- [ ] CTest 集成
+
+## 后续方向
+
+- Linux CI（GitHub Actions：Windows / macOS / Linux 三平台矩阵构建）
+- 嵌入式 / 边缘设备适配（交叉编译、裁剪内存占用）
+- 持久化记忆（文件 / SQLite）与记忆检索
+- 多工具并行调用、多 Agent 协作
+- 插件式工具加载（动态库）
