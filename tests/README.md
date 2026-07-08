@@ -16,20 +16,23 @@ ctest --test-dir build --output-on-failure
 ./build/tests/edgeagent_tests -s
 ```
 
-## 测试文件
+## 目录结构
+
+测试目录镜像源码的模块划分：
 
 | 文件 | 覆盖内容 |
 | --- | --- |
-| `test_memory.cpp` | 消息顺序、超限裁剪、上限为 0 的边界、clear |
-| `test_tool_registry.cpp` | 注册/查找、空指针注册、未知工具、异常转失败结果 |
-| `test_calculator_tool.cpp` | 四则运算、小数/负数、空格容忍、除零、非法表达式 |
-| `test_mock_llm_client.cpp` | echo/calc 规则匹配、取最后一条 user message |
-| `test_react_agent.cpp` | 普通回复、工具调用闭环、工具失败、未知工具、非法 TOOL_CALL、迭代上限、组件缺失、memory 记录 |
+| `core/test_memory.cpp` | 消息顺序、超限裁剪、上限为 0 的边界、clear |
+| `core/test_tool_registry.cpp` | 注册/查找、空指针注册、未知工具、异常转失败结果 |
+| `core/test_react_agent.cpp` | 普通回复、工具调用闭环、工具失败、未知工具、非法 TOOL_CALL、迭代上限、组件缺失、memory 记录 |
+| `providers/test_mock_llm_client.cpp` | echo/calc 规则匹配、取最后一条 user message |
+| `tools/test_echo_tool.cpp` | 名称/描述、原样返回、空输入 |
+| `tools/test_calculator_tool.cpp` | 四则运算、小数/负数、空格容忍、除零、非法表达式 |
 
 ## 新增测试
 
-1. 在本目录创建 `test_<module>.cpp`，`#include "doctest.h"` 后编写 `TEST_CASE`
-2. 把文件名加入 `tests/CMakeLists.txt` 的 `edgeagent_tests` 源文件列表
+1. 在对应模块子目录（`core/` / `providers/` / `tools/`）创建 `test_<module>.cpp`，`#include "doctest.h"` 后编写 `TEST_CASE`
+2. 把文件路径加入 `tests/CMakeLists.txt` 的 `edgeagent_tests` 源文件列表
 3. TDD 流程要求见根目录 [AGENTS.md](../AGENTS.md)
 
 ## 冒烟测试

@@ -1,10 +1,12 @@
+# Test sources mirror the module layout: core/, providers/, tools/.
 add_executable(edgeagent_tests
     test_main.cpp
-    test_memory.cpp
-    test_tool_registry.cpp
-    test_calculator_tool.cpp
-    test_mock_llm_client.cpp
-    test_react_agent.cpp
+    core/test_memory.cpp
+    core/test_tool_registry.cpp
+    core/test_react_agent.cpp
+    providers/test_mock_llm_client.cpp
+    tools/test_echo_tool.cpp
+    tools/test_calculator_tool.cpp
 )
 
 target_link_libraries(edgeagent_tests PRIVATE edgeagent_core)
